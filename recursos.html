@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduRecursos - Recursos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="index.php"><img src="img/logo.png" alt="logo"><span>EduRecursos</span></a>
+      <button class="nav-toggle" id="navToggle2">☰</button>
+      <nav class="nav" id="mainNav2">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="recursos.html">Recursos</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="plan-lector.html">Plan Lector</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="section-title">Recursos disponibles</h1>
+    <p>Catalogo de productos disponibles.</p>
+
+    <div class="products-grid">
+      <!-- sample repeated items -->
+      <article class="product-card"><img src="img/product1.jpg"><div class="product-body"><h3>Recurso A</h3><p class="price">S/10.00</p><p class="desc">Descripción breve.</p><a class="btn small" href="https://wa.me/51910126697?text=Quiero%20comprar%20Recurso%20A">Comprar</a></div></article>
+      <article class="product-card"><img src="img/product2.jpg"><div class="product-body"><h3>Recurso B</h3><p class="price">S/15.00</p><p class="desc">Descripción breve.</p><a class="btn small" href="https://wa.me/51910126697?text=Quiero%20comprar%20Recurso%20B">Comprar</a></div></article>
+      <article class="product-card"><img src="img/product3.jpg"><div class="product-body"><h3>Recurso C</h3><p class="price">S/20.00</p><p class="desc">Descripción breve.</p><a class="btn small" href="https://wa.me/51910126697?text=Quiero%20comprar%20Recurso%20C">Comprar</a></div></article>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="container footer-inner"><p>© <span id="year2"></span> EduRecursos.</p></div></footer>
+  <a class="whatsapp-float" href="https://wa.me/51910126697" target="_blank" rel="noopener">Whats</a>
+  <script src="script.js"></script>
+</body>
+</html>

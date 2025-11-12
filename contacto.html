@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduRecursos - Contacto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header"><div class="container header-inner"><a class="logo" href="index.php"><img src="img/logo.png"><span>EduRecursos</span></a></div></header>
+  <main class="container"><h1 class="section-title">Contacto</h1>
+    <p>Usa el formulario o escríbenos por WhatsApp.</p>
+    <form id="contactForm2">
+      <input type="text" id="nombre2" placeholder="Nombre" required>
+      <input type="email" id="email2" placeholder="Email" required>
+      <textarea id="mensaje2" placeholder="Mensaje" rows="5"></textarea>
+      <div style="margin-top:8px"><button type="button" id="sendWhats2">Enviar por WhatsApp</button> <button type="button" id="sendMail2">Enviar por correo</button></div>
+    </form>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><p>© <span id="year5"></span> EduRecursos.</p></div></footer>
+  <a class="whatsapp-float" href="https://wa.me/51910126697" target="_blank" rel="noopener">Whats</a>
+  <script>
+    document.getElementById('sendWhats2')?.addEventListener('click', ()=>{
+      const n=document.getElementById('nombre2').value||''; const e=document.getElementById('email2').value||''; const m=document.getElementById('mensaje2').value||'';
+      const text=encodeURIComponent(`Hola, mi nombre es ${n} - Email: ${e} - Mensaje: ${m}`);
+      window.open('https://wa.me/51910126697?text='+text,'_blank');
+    });
+    document.getElementById('sendMail2')?.addEventListener('click', ()=>{
+      const n=document.getElementById('nombre2').value||''; const e=document.getElementById('email2').value||''; const m=document.getElementById('mensaje2').value||'';
+      window.location.href = 'mailto:?subject=' + encodeURIComponent('Contacto desde EduRecursos') + '&body=' + encodeURIComponent(`Nombre: ${n}\nEmail: ${e}\nMensaje: ${m}`);
+    });
+  </script>
+</body>
+</html>
