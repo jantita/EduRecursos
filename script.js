@@ -142,8 +142,8 @@ document.addEventListener('DOMContentLoaded', () => {
     window.location.href = mailto;
   });
 
-  // Carrito de compras
-  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  // Carrito de compras (Server-Side)
+  let cart = [];
   const cartToggle = document.getElementById('cartToggle');
   const cartSidebar = document.getElementById('cartSidebar');
   const cartOverlay = document.getElementById('cartOverlay');
@@ -173,10 +173,31 @@ document.addEventListener('DOMContentLoaded', () => {
   cartClose?.addEventListener('click', closeCart);
   cartOverlay?.addEventListener('click', closeCart);
 
-  // Guardar carrito en localStorage
-  const saveCart = () => {
-    localStorage.setItem('cart', JSON.stringify(cart));
-    updateCartUI();
+  // --- Funciones para interactuar con la API del carrito ---
+
+  const fetchCart = async () => {
+    try {
+      const response = await fetch('cart.php');
+      cart = await response.json();
+      updateCartUI();
+    } catch (error) {
+      console.error('Error fetching cart:', error);
+    }
+  };
+
+  const sendCartUpdate = async (data) => {
+    try {
+      const response = await fetch('cart.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      cart = await response.json();
+      updateCartUI();
+      return cart;
+    } catch (error) {
+      console.error('Error updating cart:', error);
+    }
   };
 
   // Actualizar UI del carrito
@@ -201,19 +222,19 @@ document.addEventListener('DOMContentLoaded', () => {
     if (cart.length === 0) {
       cartItems.innerHTML = '<p class="cart-empty">Tu carrito está vacío</p>';
     } else {
-      cartItems.innerHTML = cart.map((item, index) => `
-        <div class="cart-item" data-index="${index}">
+      cartItems.innerHTML = cart.map(item => `
+        <div class="cart-item" data-id="${item.id}">
           <img src="${item.image}" alt="${item.name}" class="cart-item-image">
           <div class="cart-item-details">
             <h4 class="cart-item-name">${item.name}</h4>
             <p class="cart-item-price">S/ ${parseFloat(item.price).toFixed(2)}</p>
             <div class="cart-item-controls">
               <div class="cart-item-quantity">
-                <button class="cart-qty-decrease" data-index="${index}">−</button>
+                <button class="cart-qty-decrease" data-id="${item.id}">−</button>
                 <span>${item.quantity}</span>
-                <button class="cart-qty-increase" data-index="${index}">+</button>
+                <button class="cart-qty-increase" data-id="${item.id}">+</button>
               </div>
-              <button class="cart-item-remove" data-index="${index}">Eliminar</button>
+              <button class="cart-item-remove" data-id="${item.id}">Eliminar</button>
             </div>
           </div>
         </div>
@@ -222,70 +243,60 @@ document.addEventListener('DOMContentLoaded', () => {
       // Agregar event listeners a los botones
       cartItems.querySelectorAll('.cart-qty-increase').forEach(btn => {
         btn.addEventListener('click', () => {
-          const index = parseInt(btn.getAttribute('data-index'));
-          increaseQuantity(index);
+          const productId = btn.getAttribute('data-id');
+          increaseQuantity(productId);
         });
       });
 
       cartItems.querySelectorAll('.cart-qty-decrease').forEach(btn => {
         btn.addEventListener('click', () => {
-          const index = parseInt(btn.getAttribute('data-index'));
-          decreaseQuantity(index);
+          const productId = btn.getAttribute('data-id');
+          decreaseQuantity(productId);
         });
       });
 
       cartItems.querySelectorAll('.cart-item-remove').forEach(btn => {
         btn.addEventListener('click', () => {
-          const index = parseInt(btn.getAttribute('data-index'));
-          removeFromCart(index);
+          const productId = btn.getAttribute('data-id');
+          removeFromCart(productId);
         });
       });
     }
   };
 
   // Agregar al carrito
-  const addToCart = (product, price, image) => {
-    const existingItem = cart.find(item => item.name === product);
-    
-    if (existingItem) {
-      existingItem.quantity += 1;
-    } else {
-      cart.push({
-        name: product,
-        price: price,
-        image: image,
-        quantity: 1
-      });
-    }
-    
-    saveCart();
-    openCart();
+  const addToCart = (product, price, image, productId) => {
+    sendCartUpdate({
+      action: 'add',
+      product_id: productId, // Usar el ID del botón
+      name: product,
+      price: price,
+      image: image
+    }).then(() => openCart());
   };
 
   // Funciones para modificar el carrito
-  const increaseQuantity = (index) => {
-    if (cart[index]) {
-      cart[index].quantity += 1;
-      saveCart();
+  const increaseQuantity = (productId) => {
+    const item = cart.find(p => p.id === productId);
+    if (item) {
+      sendCartUpdate({ action: 'update', product_id: productId, quantity: item.quantity + 1 });
     }
   };
 
-  const decreaseQuantity = (index) => {
-    if (cart[index]) {
-      if (cart[index].quantity > 1) {
-        cart[index].quantity -= 1;
+  const decreaseQuantity = (productId) => {
+    const item = cart.find(p => p.id === productId);
+    if (item) {
+      const newQuantity = item.quantity - 1;
+      if (newQuantity > 0) {
+        sendCartUpdate({ action: 'update', product_id: productId, quantity: newQuantity });
       } else {
-        cart.splice(index, 1);
+        removeFromCart(productId);
       }
-      saveCart();
     }
   };
 
-  const removeFromCart = (index) => {
-    if (cart[index]) {
-      cart.splice(index, 1);
-      saveCart();
-    }
+  const removeFromCart = (productId) => {
+    sendCartUpdate({ action: 'remove', product_id: productId });
   };
 
   // Agregar productos al carrito
@@ -294,7 +305,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const product = button.getAttribute('data-product');
       const price = button.getAttribute('data-price');
       const image = button.getAttribute('data-image');
-      addToCart(product, price, image);
+      const productId = button.getAttribute('data-id'); // Obtener el data-id
+      addToCart(product, price, image, productId); // Pasarlo a la función
     });
   });
 
@@ -414,11 +426,13 @@ document.addEventListener('DOMContentLoaded', () => {
       onApprove: function(data, actions) {
         return actions.order.capture().then(function(details) {
           alert('¡Pago completado! ID de transacción: ' + details.id);
-          // Limpiar carrito después del pago
-          cart = [];
-          saveCart();
-          closeCart();
-          paypalContainer.remove();
+          // Limpiar carrito después del pago (llamando a la API)
+          sendCartUpdate({ action: 'clear' }).then(() => {
+            closeCart();
+            if (paypalContainer) {
+              paypalContainer.remove();
+            }
+          });
         });
       },
       onError: function(err) {
@@ -526,13 +540,12 @@ document.addEventListener('DOMContentLoaded', () => {
     window.open(url, '_blank');
     
     // Limpiar carrito
-    cart = [];
-    saveCart();
-    closeCart();
-    yapeModal.classList.remove('active');
-    document.body.style.overflow = '';
-    
-    alert('Gracias por tu pago. Te contactaremos por WhatsApp para confirmar.');
+    sendCartUpdate({ action: 'clear' }).then(() => {
+        closeCart();
+        yapeModal.classList.remove('active');
+        document.body.style.overflow = '';
+        alert('Gracias por tu pago. Te contactaremos por WhatsApp para confirmar.');
+    });
   });
 
   // Confirmar pago Plin
@@ -543,13 +556,12 @@ document.addEventListener('DOMContentLoaded', () => {
     window.open(url, '_blank');
     
     // Limpiar carrito
-    cart = [];
-    saveCart();
-    closeCart();
-    plinModal.classList.remove('active');
-    document.body.style.overflow = '';
-    
-    alert('Gracias por tu pago. Te contactaremos por WhatsApp para confirmar.');
+    sendCartUpdate({ action: 'clear' }).then(() => {
+        closeCart();
+        plinModal.classList.remove('active');
+        document.body.style.overflow = '';
+        alert('Gracias por tu pago. Te contactaremos por WhatsApp para confirmar.');
+    });
   });
 
   // Checkout - Enviar por WhatsApp
@@ -561,8 +573,8 @@ document.addEventListener('DOMContentLoaded', () => {
     window.open(url, '_blank');
   });
 
-  // Inicializar carrito
-  updateCartUI();
+  // Inicializar carrito al cargar la página
+  fetchCart();
 
   // ========== CHATBOT ==========
   const chatbotContainer = document.getElementById('chatbotContainer');
