@@ -26,7 +26,7 @@ requireLogin();
       <nav class="nav" id="mainNav">
         <ul>
           <li><a href="index.php">Inicio</a></li>
-          <li><a href="recursos.html">Recursos</a></li>
+          <li><a href="recursos.php">Recursos</a></li>
           <li><a href="nosotros.html">Nosotros</a></li>
           <li><a href="plan-lector.html">Plan Lector</a></li>
           <li><a href="contacto.html">Contacto</a></li>
@@ -94,7 +94,7 @@ requireLogin();
                   <span class="slide-badge">Nuevo</span>
                   <h3>Sesiones de Aprendizajes</h3>
                   <p>Sesiones completas listas para imprimir y utilizar de primer y segundo grado de primaria. Ofrecemos sesiones de aprendizaje ya elaboradas que facilitan la enseñanza y permiten un enfoque más efectivo en el aula. Estas sesiones están diseñadas para cubrir diferentes temas y niveles educativos.</p>
-                  <a class="btn btn-slide" href="recursos.html">Ver recursos</a>
+                  <a class="btn btn-slide" href="recursos.php">Ver recursos</a>
                 </div>
               </article>
 
@@ -107,7 +107,7 @@ requireLogin();
                   <span class="slide-badge">Popular</span>
                   <h3>Unidades de Aprendizaje</h3>
                   <p>Unidades de aprendizaje adaptables a tu gusto. Material completo y flexible que te permite personalizar según las necesidades de tus estudiantes. Incluye actividades, recursos y estrategias didácticas para implementar en el aula de manera efectiva.</p>
-                  <a class="btn btn-slide" href="recursos.html">Ver unidades</a>
+                  <a class="btn btn-slide" href="recursos.php">Ver unidades</a>
                 </div>
               </article>
 
@@ -120,7 +120,7 @@ requireLogin();
                   <span class="slide-badge">Completo</span>
                   <h3>Evaluaciones</h3>
                   <p>Evaluaciones listas para usar que complementan nuestras sesiones de aprendizaje. Incluye instrumentos de evaluación, rúbricas y fichas de seguimiento para medir el progreso de los estudiantes de manera objetiva y formativa.</p>
-                  <a class="btn btn-slide" href="recursos.html">Ver evaluaciones</a>
+                  <a class="btn btn-slide" href="recursos.php">Ver evaluaciones</a>
                 </div>
               </article>
             </div>
@@ -148,7 +148,7 @@ requireLogin();
               <p class="price">S/ 10.00 el pack</p>
               <p class="desc">Sesión completa lista para imprimir y utilizar de primer y segundo grado de primaria.</p>
               <div class="product-actions">
-                <button class="btn small add-to-cart" data-product="Sesiónes de Aprendizajes" data-price="10.00" data-image="img/product1.jpg">Agregar al Carrito</button>
+                <button class="btn small add-to-cart" data-id="sesiones_de_aprendizajes" data-product="Sesiónes de Aprendizajes" data-price="10.00" data-image="img/product1.jpg">Agregar al Carrito</button>
               </div>
             </div>
           </article>
@@ -160,7 +160,7 @@ requireLogin();
               <p class="price">S/ 10.00</p>
               <p class="desc">Unidades de aprendizaje adaptables a tu gusto.</p>
               <div class="product-actions">
-                <button class="btn small add-to-cart" data-product="Unidades de Aprendizaje" data-price="10.00" data-image="img/product2.jpg">Agregar al Carrito</button>
+                <button class="btn small add-to-cart" data-id="unidades_de_aprendizaje" data-product="Unidades de Aprendizaje" data-price="10.00" data-image="img/product2.jpg">Agregar al Carrito</button>
               </div>
             </div>
           </article>
@@ -172,7 +172,7 @@ requireLogin();
               <p class="price">S/ 10.00</p>
               <p class="desc">Plan lector con fichas de Aprendizaje listo para imprimir.</p>
               <div class="product-actions">
-                <button class="btn small add-to-cart" data-product="Paquete: Sesiones + Evaluaciones" data-price="10.00" data-image="img/product3.jpg">Agregar al Carrito</button>
+                <button class="btn small add-to-cart" data-id="paquete_sesiones_evaluaciones" data-product="Paquete: Sesiones + Evaluaciones" data-price="10.00" data-image="img/product3.jpg">Agregar al Carrito</button>
               </div>
             </div>
           </article>
